@@ -45,7 +45,7 @@
   </script>
   
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=motion-1">
 </head>
 <body class="bg-black text-brand-cream selection:bg-brand-red selection:text-brand-cream">
 
@@ -62,8 +62,8 @@
       <!-- Navegação Desktop -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-cream/80 font-display tracking-wide">
         <a href="#servicos" class="hover:text-brand-cream transition-colors duration-200">Serviços</a>
-        <a href="#sobre" class="hover:text-brand-cream transition-colors duration-200">Sobre</a>
         <a href="#cases" class="hover:text-brand-cream transition-colors duration-200">Cases</a>
+        <a href="#sobre" class="hover:text-brand-cream transition-colors duration-200">Sobre</a>
         <a href="#backstage" class="hover:text-brand-cream transition-colors duration-200">Bastidores</a>
         <a href="#faq" class="hover:text-brand-cream transition-colors duration-200">Dúvidas</a>
       </nav>
@@ -73,12 +73,12 @@
         <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Vim+pelo+site+da+777+Audiovisual+e+gostaria+de+solicitar+um+or%C3%A7amento+para+minha+empresa." 
            target="_blank" 
            rel="noopener noreferrer" 
-           class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-red-hover text-brand-cream border border-brand-cream/30 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-all duration-200 shadow-lg shadow-brand-red/30 hover:scale-105 active:scale-95 font-display tracking-wider">
+           class="hidden lg:inline-flex items-center justify-center bg-brand-red hover:bg-brand-red-hover text-brand-cream border border-brand-cream/30 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-all duration-200 shadow-lg shadow-brand-red/30 hover:scale-105 active:scale-95 font-display tracking-wider">
           <span>Orçamento WhatsApp</span>
         </a>
 
         <!-- Botão Hambúrguer Mobile -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 text-brand-cream hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream rounded-lg" aria-label="Abrir Menu de Navegação" aria-expanded="false">
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-brand-cream hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream rounded-lg" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -87,11 +87,11 @@
     </div>
 
     <!-- Menu Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden px-6 pt-3 pb-6 bg-black/95 backdrop-blur-xl border-b border-brand-cream/15 transition-all">
-      <nav class="flex flex-col gap-4 text-base font-medium text-brand-cream/90 font-display">
+    <div id="mobile-menu" class="bg-black/95 backdrop-blur-xl" inert>
+      <nav class="flex flex-col gap-4 px-6 text-base font-medium text-brand-cream/90 font-display" aria-label="Navegação mobile">
         <a href="#servicos" class="mobile-nav-link hover:text-white transition-colors py-1">Serviços</a>
-        <a href="#sobre" class="mobile-nav-link hover:text-white transition-colors py-1">Sobre a 777</a>
         <a href="#cases" class="mobile-nav-link hover:text-white transition-colors py-1">Cases de Sucesso</a>
+        <a href="#sobre" class="mobile-nav-link hover:text-white transition-colors py-1">Sobre a 777</a>
         <a href="#backstage" class="mobile-nav-link hover:text-white transition-colors py-1">Bastidores & Set</a>
         <a href="#faq" class="mobile-nav-link hover:text-white transition-colors py-1">Dúvidas Frequentes</a>
       </nav>
@@ -101,46 +101,18 @@
   <!-- ========================================================================= -->
   <!-- 1. HERO SECTION                                                           -->
   <!-- ========================================================================= -->
-  <section id="hero" class="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-black">
-    <!-- Camada de Vídeo de Alta Fidelidade Otimizado (WebM/MP4) com Vinheta Bordô -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-      <video autoplay muted loop playsinline poster="assets/img/hero_thumb.png" class="w-full h-full object-cover opacity-35" aria-hidden="true">
-        <source src="assets/img/hero_bg.webm" type="video/webm">
-        <source src="assets/img/hero_bg.mp4" type="video/mp4">
-        <img src="assets/img/hero_thumb.png" alt="Showreel 777 Audiovisual" class="w-full h-full object-cover opacity-35">
-      </video>
-      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/85"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brand-red/15 rounded-full blur-[140px] pointer-events-none"></div>
-    </div>
-    
-    <!-- Conteúdo Central -->
-    <div class="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center flex flex-col items-center">
-      <span class="pill-badge mb-6 reveal-on-scroll">
-        <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
-        FOTOGRAFIA & PRODUÇÃO AUDIOVISUAL • SÃO PAULO
-      </span>
-      
-      <!-- Headline com Variação de Peso Agrandir -->
-      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.18] reveal-on-scroll delay-100 max-w-4xl">
-        Comunicamos o <span class="text-brand-cream font-black underline decoration-brand-red decoration-4 underline-offset-8">valor da sua empresa</span> por meio de foto e vídeo. <span class="block mt-3 text-2xl sm:text-4xl lg:text-5xl font-light text-brand-cream/90 italic">Registramos momentos que merecem permanecer.</span>
-      </h1>
-      
-      <!-- Subtítulo / Slogan de Apoio -->
-      <p class="font-body text-base sm:text-xl text-brand-cream/80 max-w-3xl mb-10 leading-relaxed font-light reveal-on-scroll delay-200">
-        Fotografia para empresas, marcas e pessoas. Produção corporativa de alta fidelidade, captação aérea cinematográfica com drone homologado e cobertura de feiras para marcas que exigem autoridade real em São Paulo.
-      </p>
-      
-      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto reveal-on-scroll delay-300">
-        <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Vim+pelo+site+da+777+Audiovisual+e+gostaria+de+solicitar+um+or%C3%A7amento+para+minha+empresa." 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="btn-primary-bordeaux w-full sm:w-auto text-center">
-          SOLICITAR ORÇAMENTO NO WHATSAPP →
-        </a>
-        <a href="#cases" class="btn-ghost w-full sm:w-auto text-center">
-          Explorar Cases & Serviços ↓
-        </a>
+  <section id="hero" class="hero">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <p class="section-label">Produtora audiovisual em São Paulo</p>
+        <h1>Foto e vídeo <span>para empresas.</span></h1>
+        <p class="hero-description">Vídeos corporativos, captação aérea com drone e cobertura de feiras para apresentar sua marca, seus produtos e seus projetos.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Vim+pelo+site+da+777+Audiovisual+e+gostaria+de+solicitar+um+or%C3%A7amento+para+minha+empresa." target="_blank" rel="noopener noreferrer" class="btn-primary-bordeaux">Pedir orçamento <span aria-hidden="true">↗</span></a>
+          <a href="#cases" class="hero-projects-link">Ver projetos <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
+      <img class="hero-media" src="assets/img/imobiliario_1.webp" alt="Captação aérea de um chalé em meio às montanhas" width="1920" height="1080" fetchpriority="high">
     </div>
   </section>
 
@@ -189,7 +161,7 @@
       <div class="w-full h-px bg-brand-cream/15 my-16"></div>
       
       <!-- 4 Métricas de Autoridade em Tom Creme (Grid 2x2 Simétrico) -->
-      <div class="grid grid-cols-2 gap-8 sm:gap-12 max-w-3xl mx-auto text-center">
+      <div class="brand-metrics grid grid-cols-2 gap-4 sm:gap-12 max-w-3xl mx-auto text-center">
         <div class="p-4 reveal-on-scroll">
           <span class="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-brand-cream tracking-tight block whitespace-nowrap">+700</span>
           <p class="text-xs sm:text-sm text-brand-cream/85 mt-2 font-light">Vídeos e filmes entregues</p>
@@ -211,181 +183,136 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. GRID DE SERVIÇOS (3x2 Simétrico e Harmonizado)                         -->
+  <!-- 3. SERVIÇOS                         -->
   <!-- ========================================================================= -->
-  <section id="servicos" class="py-24 bg-black relative z-10">
+  <section id="servicos" class="editorial-services">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <h2 class="font-display text-3xl sm:text-5xl font-bold text-brand-cream mb-4">
-          Soluções audiovisuais completas para acelerar o seu negócio.
-        </h2>
-        <p class="text-brand-cream/75 text-base sm:text-lg font-light">
-          Estrutura de equipamentos próprios de cinema para entregar rapidez e acabamento impecável em São Paulo.
-        </p>
+      <div class="editorial-heading reveal-on-scroll">
+        <p class="section-label">Serviços</p>
+        <h2>Produção audiovisual para empresas</h2>
       </div>
-      
-      <!-- Grid 3x2 Simétrico: Todos os 6 cards com exatamente o mesmo tamanho e proporção -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Card 1: Drone (Destaque UVP) -->
-        <div class="service-card group reveal-on-scroll">
-          <div class="absolute inset-0 z-0">
-            <img src="assets/img/imobiliario_1.webp" alt="Captação com Drone" class="service-bg-img w-full h-full object-cover opacity-20" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
+      <div class="service-features">
+        <article class="service-feature reveal-on-scroll">
+          <div class="service-feature-copy">
+            <h3>Captação Aérea Cinematográfica com Drone</h3>
+            <p>Mostre a escala de empreendimentos, obras e operações com imagens aéreas.</p>
+            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+a+Capta%C3%A7%C3%A3o+com+Drone+para+minha+empresa." target="_blank" rel="noopener noreferrer" class="editorial-link" aria-label="Consultar sobre Captação Aérea Cinematográfica com Drone">Consultar serviço <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 bg-brand-red/30 border border-brand-cream/35 text-brand-cream font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">
-              ★ DIFERENCIAL 777
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white group-hover:text-brand-cream transition-colors mt-1 leading-snug">
-              Captação Aérea Cinematográfica com Drone
-            </h3>
+          <img src="assets/img/imobiliario_1.webp" alt="" loading="lazy" decoding="async">
+        </article>
+        <article class="service-feature reveal-on-scroll">
+          <div class="service-feature-copy">
+            <h3>Vídeo Corporativo & Institucional</h3>
+            <p>Apresente sua empresa, seus processos e sua equipe em filmes institucionais.</p>
+            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+V%C3%ADdeo+Corporativo+e+Institucional." target="_blank" rel="noopener noreferrer" class="editorial-link" aria-label="Consultar sobre Vídeo Corporativo & Institucional">Consultar serviço <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="relative z-10 pt-4">
-            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+a+Capta%C3%A7%C3%A3o+com+Drone+para+minha+empresa." 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-saber-mais">
-              Saber mais →
-            </a>
+          <img src="assets/img/institucional_1.png" alt="" loading="lazy" decoding="async">
+        </article>
+        <article class="service-feature reveal-on-scroll">
+          <div class="service-feature-copy">
+            <h3>Cobertura de Feiras & Eventos B2B</h3>
+            <p>Registre estandes, palestras e encontros com foto e vídeo para sua comunicação.</p>
+            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+a+Cobertura+de+Feiras+e+Eventos." target="_blank" rel="noopener noreferrer" class="editorial-link" aria-label="Consultar sobre Cobertura de Feiras & Eventos B2B">Consultar serviço <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
+          <img src="assets/img/backstage/backstage_8.png" alt="" loading="lazy" decoding="async">
+        </article>
+      </div>
+      <div class="service-secondary">
+        <h3 class="section-label">Outros serviços</h3>
+        <ul>
+          <li><a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+Fotografia+e+Still+de+Produto." target="_blank" rel="noopener noreferrer">Fotografia & Still de Produto <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+Motion+Design+e+VFX." target="_blank" rel="noopener noreferrer">Motion Design & VFX <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+Reels+e+Capta%C3%A7%C3%A3o+de+Conte%C3%BAdo." target="_blank" rel="noopener noreferrer">Reels & Captação de Conteúdo <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-        <!-- Card 2: Vídeo Corporativo -->
-        <div class="service-card group reveal-on-scroll delay-100">
-          <div class="absolute inset-0 z-0">
-            <img src="assets/img/institucional_1.png" alt="Vídeo Corporativo" class="service-bg-img w-full h-full object-cover opacity-20" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
-          </div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 bg-brand-cream/10 border border-brand-cream/25 text-brand-cream font-semibold text-xs uppercase px-3 py-1 rounded-full mb-3">
-              INSTITUCIONAL
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white group-hover:text-brand-cream transition-colors mt-1 leading-snug">
-              Vídeo Corporativo & Institucional
-            </h3>
-          </div>
-          <div class="relative z-10 pt-4">
-            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+V%C3%ADdeo+Corporativo+e+Institucional." 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-saber-mais">
-              Saber mais →
-            </a>
-          </div>
-        </div>
+  <!-- ========================================================================= -->
+  <!-- 4. CASES DE SUCESSO (Galeria Interativa com Drawer)                       -->
+  <!-- ========================================================================= -->
+  <section id="cases" class="py-24 bg-black relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="editorial-heading reveal-on-scroll">
+        <p class="section-label">Portfólio</p>
+        <h2>Projetos da 777</h2>
+      </div>
 
-        <!-- Card 3: Cobertura de Feiras B2B -->
-        <div class="service-card group reveal-on-scroll delay-200">
-          <div class="absolute inset-0 z-0">
-            <img src="assets/img/backstage/backstage_8.png" alt="Feiras e Eventos" class="service-bg-img w-full h-full object-cover opacity-20" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
+      <div class="case-gallery">
+        <!-- Case 1: Automotivo -->
+        <article class="case-card group cursor-pointer relative overflow-hidden reveal-on-scroll focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="automotivo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Automotivo">
+          <div class="case-media">
+            <img src="assets/img/automotivo_1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Automotivo" loading="lazy" decoding="async">
           </div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 bg-brand-cream/10 border border-brand-cream/25 text-brand-cream font-semibold text-xs uppercase px-3 py-1 rounded-full mb-3">
-              EVENTOS B2B
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white group-hover:text-brand-cream transition-colors mt-1 leading-snug">
-              Cobertura de Feiras & Eventos B2B
-            </h3>
+          <div class="case-caption">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">AUTOMOTIVO</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
+                Captação de Alta Velocidade & Campanha de Performance
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">+850 mil visualizações combinadas</p>
+            </div>
+            <span class="case-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="relative z-10 pt-4">
-            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+a+Cobertura+de+Feiras+e+Eventos." 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-saber-mais">
-              Saber mais →
-            </a>
-          </div>
-        </div>
+        </article>
 
-        <!-- Card 4: Fotografia & Still de Produto -->
-        <div class="service-card group reveal-on-scroll">
-          <div class="absolute inset-0 z-0">
-            <img src="assets/img/still_1.png" alt="Still de Produto" class="service-bg-img w-full h-full object-cover opacity-20" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
+        <!-- Case 2: Corporativo -->
+        <article class="case-card group cursor-pointer relative overflow-hidden reveal-on-scroll delay-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="corporativo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Corporativo e Industrial">
+          <div class="case-media">
+            <img src="assets/img/institucional_1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Corporativo" loading="lazy" decoding="async">
           </div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 bg-brand-cream/10 border border-brand-cream/25 text-brand-cream font-semibold text-xs uppercase px-3 py-1 rounded-full mb-3">
-              PUBLICIDADE
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white group-hover:text-brand-cream transition-colors mt-1 leading-snug">
-              Fotografia & Still de Produto
-            </h3>
+          <div class="case-caption">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">CORPORATIVO</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
+                Apresentação Institucional de Fábrica & Infraestrutura
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">Filme comercial oficial para clientes B2B</p>
+            </div>
+            <span class="case-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="relative z-10 pt-4">
-            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+Fotografia+e+Still+de+Produto." 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-saber-mais">
-              Saber mais →
-            </a>
-          </div>
-        </div>
+        </article>
 
-        <!-- Card 5: Motion Design & VFX -->
-        <div class="service-card group reveal-on-scroll delay-100">
-          <div class="absolute inset-0 z-0">
-            <img src="assets/img/automotivo_1.png" alt="Motion Design e VFX" class="service-bg-img w-full h-full object-cover opacity-20" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
+        <!-- Case 3: Imobiliário -->
+        <article class="case-card group cursor-pointer relative overflow-hidden reveal-on-scroll focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="imobiliario" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Imobiliário">
+          <div class="case-media">
+            <img src="assets/img/imobiliario_1.webp" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Imobiliário" loading="lazy" decoding="async">
           </div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 bg-brand-cream/10 border border-brand-cream/25 text-brand-cream font-semibold text-xs uppercase px-3 py-1 rounded-full mb-3">
-              PÓS-PRODUÇÃO
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white group-hover:text-brand-cream transition-colors mt-1 leading-snug">
-              Motion Design & VFX
-            </h3>
+          <div class="case-caption">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">IMOBILIÁRIO</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
+                Valorização Territorial & Venda de Empreendimentos
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">100% das cotas iniciais comercializadas</p>
+            </div>
+            <span class="case-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="relative z-10 pt-4">
-            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+Motion+Design+e+VFX." 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-saber-mais">
-              Saber mais →
-            </a>
-          </div>
-        </div>
+        </article>
 
-        <!-- Card 6: Reels & Captação de Conteúdo -->
-        <div class="service-card group reveal-on-scroll delay-200">
-          <div class="absolute inset-0 z-0">
-            <img src="assets/img/backstage/backstage_4.png" alt="Formatos Verticais" class="service-bg-img w-full h-full object-cover opacity-20" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
+        <!-- Case 4: Still de Produto -->
+        <article class="case-card group cursor-pointer relative overflow-hidden reveal-on-scroll delay-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="produto" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Still de Produto">
+          <div class="case-media">
+            <img src="assets/img/still_1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Still de Produto" loading="lazy" decoding="async">
           </div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 bg-brand-cream/10 border border-brand-cream/25 text-brand-cream font-semibold text-xs uppercase px-3 py-1 rounded-full mb-3">
-              VERTICAL 9:16
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white group-hover:text-brand-cream transition-colors mt-1 leading-snug">
-              Reels & Captação de Conteúdo
-            </h3>
+          <div class="case-caption">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">PRODUTO / STILL</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
+                Criação de Desejo Visual & Valor Percebido em Catálogo
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">Redução de 34% no CPA em campanhas</p>
+            </div>
+            <span class="case-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="relative z-10 pt-4">
-            <a href="https://wa.me/5511945489950?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+Reels+e+Capta%C3%A7%C3%A3o+de+Conte%C3%BAdo." 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-saber-mais">
-              Saber mais →
-            </a>
-          </div>
-        </div>
+        </article>
 
       </div>
     </div>
   </section>
 
   <!-- ========================================================================= -->
-  <!-- TRANSIÇÃO EM ONDAS FLUIDAS (Wave Divider SVG em Vermelho Bordô #85000d)  -->
-  <!-- ========================================================================= -->
-  <div class="w-full overflow-hidden leading-none -mb-1 relative z-10">
-    <svg class="w-full h-16 sm:h-24 md:h-32 text-brand-red fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
-      <path d="M0,0 C150,90 350,-40 500,60 C650,160 900,10 1200,40 L1200,120 L0,120 Z"></path>
-    </svg>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- 4. SOBRE A EMPRESA (Dividida em 2 Colunas: FOTO EQUIPAMENTO | CONTEÚDO)   -->
+  <!-- 5. SOBRE A EMPRESA (Dividida em 2 Colunas: FOTO EQUIPAMENTO | CONTEÚDO)   -->
   <!-- ========================================================================= -->
   <section id="sobre" class="py-24 bg-brand-red text-brand-cream relative z-10">
     <div class="max-w-7xl mx-auto px-6">
@@ -447,109 +374,6 @@
 
       </div>
 
-    </div>
-  </section>
-
-  <!-- Transição de volta ao Preto Absoluto -->
-  <div class="w-full overflow-hidden leading-none -mt-1 bg-black relative z-10">
-    <svg class="w-full h-16 sm:h-24 md:h-32 text-brand-red fill-current rotate-180" viewBox="0 0 1200 120" preserveAspectRatio="none">
-      <path d="M0,0 C150,90 350,-40 500,60 C650,160 900,10 1200,40 L1200,120 L0,120 Z"></path>
-    </svg>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- 5. CASES DE SUCESSO (Galeria Interativa com Drawer)                       -->
-  <!-- ========================================================================= -->
-  <section id="cases" class="py-24 bg-black relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
-        <div>
-          <span class="pill-badge">CASES & RESULTADOS</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-brand-cream mt-4">
-            Resultados reais para empresas que confiam em nosso olhar.
-          </h2>
-        </div>
-        <p class="text-brand-cream/85 text-sm mt-4 md:mt-0 max-w-xs font-light">
-          Clique em qualquer projeto para abrir a ficha técnica com desafio e métricas alcançadas.
-        </p>
-      </div>
-      
-      <!-- Grid 2x2 de Cases (Acessível via Teclado e Screen Readers) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Case 1: Automotivo -->
-        <article class="case-card group cursor-pointer relative rounded-2xl overflow-hidden reveal-on-scroll focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="automotivo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Automotivo">
-          <div class="aspect-video w-full relative overflow-hidden">
-            <img src="assets/img/automotivo_1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Automotivo" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <span class="play-btn-pulse">▶</span>
-            </div>
-            <div class="absolute bottom-6 left-6 right-6">
-              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">AUTOMOTIVO</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
-                Captação de Alta Velocidade & Campanha de Performance
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">+850 mil visualizações combinadas</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case 2: Corporativo -->
-        <article class="case-card group cursor-pointer relative rounded-2xl overflow-hidden reveal-on-scroll delay-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="corporativo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Corporativo e Industrial">
-          <div class="aspect-video w-full relative overflow-hidden">
-            <img src="assets/img/institucional_1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Corporativo" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <span class="play-btn-pulse">▶</span>
-            </div>
-            <div class="absolute bottom-6 left-6 right-6">
-              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">CORPORATIVO</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
-                Apresentação Institucional de Fábrica & Infraestrutura
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">Filme comercial oficial para clientes B2B</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case 3: Imobiliário -->
-        <article class="case-card group cursor-pointer relative rounded-2xl overflow-hidden reveal-on-scroll focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="imobiliario" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Imobiliário">
-          <div class="aspect-video w-full relative overflow-hidden">
-            <img src="assets/img/imobiliario_1.webp" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Imobiliário" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <span class="play-btn-pulse">▶</span>
-            </div>
-            <div class="absolute bottom-6 left-6 right-6">
-              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">IMOBILIÁRIO</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
-                Valorização Territorial & Venda de Empreendimentos
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">100% das cotas iniciais comercializadas</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case 4: Still de Produto -->
-        <article class="case-card group cursor-pointer relative rounded-2xl overflow-hidden reveal-on-scroll delay-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream" data-case="produto" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver ficha técnica do Case Still de Produto">
-          <div class="aspect-video w-full relative overflow-hidden">
-            <img src="assets/img/still_1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Case Still de Produto" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <span class="play-btn-pulse">▶</span>
-            </div>
-            <div class="absolute bottom-6 left-6 right-6">
-              <span class="text-xs uppercase tracking-wider text-brand-cream font-bold font-display">PRODUTO / STILL</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-brand-cream transition-colors font-display">
-                Criação de Desejo Visual & Valor Percebido em Catálogo
-              </h3>
-              <p class="text-xs sm:text-sm text-brand-cream/85 mt-1 font-light">Redução de 34% no CPA em campanhas</p>
-            </div>
-          </div>
-        </article>
-
-      </div>
     </div>
   </section>
 
@@ -816,8 +640,8 @@
   <!-- ========================================================================= -->
   <!-- DRAWER / SHEET INTERATIVO DE CASES (Acessível com Focus Trap)             -->
   <!-- ========================================================================= -->
-  <div id="case-drawer-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-    <div id="case-drawer-panel" class="w-full max-w-xl p-6 sm:p-8 overflow-y-auto translate-x-full shadow-2xl flex flex-col justify-between">
+  <div id="case-drawer-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+    <div id="case-drawer-panel" class="w-full max-w-xl p-6 sm:p-8 overflow-y-auto shadow-2xl flex flex-col justify-between">
       
       <!-- Topo Drawer -->
       <div>
@@ -877,9 +701,6 @@
        class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-red text-brand-cream border border-brand-cream/35 shadow-2xl hover:scale-110 active:scale-95 transition-transform duration-200 group"
        aria-label="Falar no WhatsApp com a 777 Audiovisual">
       
-      <!-- Pulso Animado Bordô -->
-      <span class="absolute inset-0 rounded-full bg-brand-red animate-ping opacity-35"></span>
-      
       <!-- Ícone WhatsApp SVG -->
       <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current relative z-10" viewBox="0 0 24 24">
         <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.155.57 4.178 1.564 5.929l-1.572 5.742 5.892-1.545c1.713.935 3.682 1.474 5.775 1.474 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
@@ -893,6 +714,6 @@
   </aside>
 
   <!-- JavaScript -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=motion-1"></script>
 </body>
 </html>

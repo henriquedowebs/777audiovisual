@@ -1,6 +1,6 @@
 /**
  * 777 Audiovisual — Main JavaScript (Apex Squad Ultra-Premium)
- * Vanilla JS, Zero heavy dependencies, 60fps spring interactions, WCAG AA compliant
+ * Interações da página em JavaScript vanilla
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -38,43 +38,49 @@ function initMobileMenu() {
 
   if (!menuBtn || !mobileMenu) return;
 
-  const toggleMenu = (open) => {
-    const isExpanded = open !== undefined ? open : menuBtn.getAttribute('aria-expanded') === 'true';
-    const nextState = !isExpanded;
-
-    menuBtn.setAttribute('aria-expanded', String(nextState));
-    if (nextState) {
-      mobileMenu.classList.remove('hidden');
-    } else {
-      mobileMenu.classList.add('hidden');
-    }
+  const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+  const setMenuOpen = (open) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    mobileMenu.inert = !open;
+    mobileMenu.classList.toggle('is-open', open);
   };
 
-  menuBtn.addEventListener('click', () => toggleMenu());
+  menuBtn.addEventListener('click', () => setMenuOpen(!isOpen()));
 
   navLinks.forEach(link => {
-    link.addEventListener('click', () => toggleMenu(true)); // fecha ao clicar em link
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  menuBtn.closest('header').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    menuBtn.focus();
+    setMenuOpen(false);
   });
 }
 
 // 3. Animações de Entrada na Rolagem (Scroll Reveal)
 function initScrollAnimations() {
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  if (!revealElements.length) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
+        entry.target.classList.remove('reveal-pending');
         obs.unobserve(entry.target);
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0
   });
 
-  revealElements.forEach(el => observer.observe(el));
+  // Apenas o conteúdo abaixo da primeira dobra aguarda a entrada na tela.
+  const pending = [...document.querySelectorAll('.reveal-on-scroll')]
+    .filter(element => element.getBoundingClientRect().top >= window.innerHeight);
+  pending.forEach(element => {
+    element.classList.add('reveal-pending');
+    observer.observe(element);
+  });
 }
 
 // 4. Base de Dados dos Cases & Drawer Interativo com A11y
@@ -131,7 +137,7 @@ function initCaseDrawer() {
   const drawerResultado = document.getElementById('drawer-resultado');
   const drawerCta = document.getElementById('drawer-cta');
 
-  if (!backdrop || !closeBtn) return;
+  if (!backdrop || !panel || !closeBtn) return;
 
   let lastActiveElement = null;
 
@@ -153,23 +159,18 @@ function initCaseDrawer() {
 
     backdrop.classList.add('active');
     backdrop.setAttribute('aria-hidden', 'false');
+    backdrop.inert = false;
     document.body.style.overflow = 'hidden';
-
-    // Foca no botão fechar para A11y
-    setTimeout(() => {
-      closeBtn.focus();
-    }, 100);
+    panel.scrollTop = 0;
+    closeBtn.focus({ preventScroll: true });
   }
 
   function closeDrawer() {
     backdrop.classList.remove('active');
-    backdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-
-    // Restaura foco para o card que abriu a gaveta
-    if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
-      lastActiveElement.focus();
-    }
+    lastActiveElement?.focus({ preventScroll: true });
+    backdrop.inert = true;
+    backdrop.setAttribute('aria-hidden', 'true');
   }
 
   caseCards.forEach(card => {
@@ -238,11 +239,11 @@ function initBackstageCarousel() {
     return firstCard ? firstCard.offsetWidth + 24 : 360;
   };
 
-  prevBtn.addEventListener('click', () => {
-    carousel.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollCarousel = direction => carousel.scrollBy({
+    left: direction * getScrollAmount(),
+    behavior: motionPreference.matches ? 'auto' : 'smooth'
   });
-
-  nextBtn.addEventListener('click', () => {
-    carousel.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
-  });
+  prevBtn.addEventListener('click', () => scrollCarousel(-1));
+  nextBtn.addEventListener('click', () => scrollCarousel(1));
 }
