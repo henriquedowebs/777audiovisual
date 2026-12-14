@@ -1,30 +1,19 @@
-# 777 Audiovisual — Landing Page Oficial
+# 777 Audiovisual
 
-Landing page comercial de alta conversão para a **777 Audiovisual**, produtora especializada em vídeos corporativos, captação aérea cinematográfica com drone e cobertura de feiras e congressos em São Paulo.
+Landing page da **777 Audiovisual**, produtora de vídeos corporativos, captação aérea com drone e cobertura de feiras em São Paulo. Os pedidos de orçamento seguem para o WhatsApp comercial.
 
-## 🚀 Tecnologias
-- **HTML5 Semântico**
-- **Tailwind CSS v4**
-- **JavaScript Vanilla (ES6+)**
-- **Spring Physics Animations**
-- **Design Responsivo & Mobile First**
+## Executar localmente
 
-## 📐 Estrutura do Site
-1. **Abertura:** Foto aérea do portfólio, apresentação da produtora e links para orçamento e projetos.
-2. **Marcas:** Carrossel infinito (*marquee ticker*) com clientes corporativos e métricas de autoridade (+700 vídeos, 40+ marcas, 5M+ alcance).
-3. **Serviços:** Drone, vídeo institucional e feiras B2B em destaque, com links para consultar sobre still, motion e reels.
-4. **Cases:** Galeria interativa com painel lateral apresentando desafio, solução e resultado.
-5. **Sobre:** Equipamentos, história da produtora e diferenciais.
-6. **Bastidores:** Carrossel com fotos reais de operação em campo.
-7. **FAQ:** Acordeom estratégico para eliminação de dúvidas de contratação.
-8. **Contatos:** Rodapé com canais oficiais e WhatsApp flutuante persistente.
+Abra `index.html` em um navegador ou rode um servidor HTTP local para testar a página. O projeto usa HTML, CSS e JavaScript, sem etapa de compilação.
 
-## 📦 Como Executar Localmente
-Basta abrir o arquivo `index.html` em qualquer navegador ou rodar um servidor HTTP local:
 ```bash
 python -m http.server 3000
 ```
-Acesse em: `http://localhost:3000`
 
----
-© 2026 777 Audiovisual. Todos os direitos reservados.
+Acesse `http://localhost:3000`.
+
+## Cliques no WhatsApp
+
+A página adiciona o evento `whatsapp_click` à `dataLayer` com `cta_position`, `service`, `case_id` e os parâmetros de campanha disponíveis (`utm_source`, `utm_medium`, `utm_campaign`). O evento identifica o clique. Conversas iniciadas, propostas e vendas precisam ser registradas no atendimento.
+
+Para receber o evento no GA4, instale o contêiner autorizado da 777 Audiovisual, crie um acionador de evento personalizado para `whatsapp_click` e conecte-o à tag de evento do GA4. Verifique os parâmetros com o modo Preview do GTM e o DebugView do GA4 antes de publicar. A página local mantém o evento na fila do navegador.
